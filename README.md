@@ -1,66 +1,29 @@
-[![GCC Conan](https://github.com/sintef-ocean/conan-ipopt/workflows/GCC%20Conan/badge.svg)](https://github.com/sintef-ocean/conan-ipopt/actions?query=workflow%3A"GCC+Conan")
-[![Clang Conan](https://github.com/sintef-ocean/conan-ipopt/workflows/Clang%20Conan/badge.svg)](https://github.com/sintef-ocean/conan-ipopt/actions?query=workflow%3A"Clang+Conan")
+[![Linux GCC](https://github.com/sintef-ocean/conan-ipopt/workflows/Linux%20GCC/badge.svg)](https://github.com/sintef-ocean/conan-ipopt/actions?query=workflow%3A"Linux+GCC")
 
+[Conan.io](https://conan.io) recipe for [ipopt](http://github.com/coin-or/Ipopt).
 
-[Conan.io](https://conan.io) recipe for [ipopt](http://github.com/coin-or/ipopt).
+## How to get this package
 
-The package is usually consumed using the `conan install` command or a *conanfile.txt*.
-
-## How to use this package
-
-1. Add remote to conan's package [remotes](https://docs.conan.io/en/latest/reference/commands/misc/remote.html?highlight=remotes):
+1. Add remote to conan's package [remotes](https://docs.conan.io/2/reference/commands/remote.html)
 
    ```bash
-   $ conan remote add sintef https://artifactory.smd.sintef.no/artifactory/api/conan/conan-local
+   $ conan remote add sintef https://package.smd.sintef.no
    ```
 
-2. Using *conanfile.txt* in your project with *cmake*
-
-   Add a [*conanfile.txt*](http://docs.conan.io/en/latest/reference/conanfile_txt.html) to your project. This file describes dependencies and your configuration of choice, e.g.:
-
-   ```
-   [requires]
-   ipopt/[>=3.13.3]@sintef/stable
-
-   [options]
-   None
-
-   [imports]
-   licenses, * -> ./licenses @ folder=True
-
-   [generators]
-   cmake_paths
-   cmake_find_package
-   ```
-
-   Insert into your *CMakeLists.txt* something like the following lines:
-   ```cmake
-   cmake_minimum_required(VERSION 3.13)
-   project(TheProject CXX)
-
-   include(${CMAKE_BINARY_DIR}/conan_paths.cmake)
-   find_package(IPOPT MODULE REQUIRED)
-
-   add_executable(the_executor code.cpp)
-   target_link_libraries(the_executor IPOPT::IPOPT)
-   ```
-   Then, do
-   ```bash
-   $ mkdir build && cd build
-   $ conan install .. -s build_type=<build_type>
-   ```
-   where `<build_type>` is e.g. `Debug` or `Release`.
-   You can now continue with the usual dance with cmake commands for configuration and compilation. For details on how to use conan, please consult [Conan.io docs](http://docs.conan.io/en/latest/)
+For details on how to use conan, please consult [Conan.io docs](http://docs.conan.io/en/latest/)
 
 ## Package options
 
-Option | Default | Domain
+Option | Default | Allowed
 ---|---|---
 shared  | True | [True, False]
 fPIC | True | [True, False]
+with_asl | True | [True, False]
 with_hsl | False | [True, False]
+with_mumps | True | [True, False]
+with_spral | True | [True, False]
 
-`with_hsl` uses the `coinhsl/[>=2014.01.17]@sintef/stable` requirement. Take a look at its
+`with_hsl` uses the `coinhsl/[>=2014.01.10]@sintef/stable` requirement. Take a look at its
 readme regarding HSL source, [coinhsl](https://github.com/sintef-ocean/conan-coinhsl).
 
 
